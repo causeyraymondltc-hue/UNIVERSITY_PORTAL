@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>University Admission Portal</title>
+    <p>
+        <a href="/register">Student Registration</a> |
+        <a href="/login">Student Login</a>
+    </p>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            margin: 0;
+        }
+
+        header {
+            background: navy;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            width: 80%;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: navy;
+            color: white;
+            padding: 14px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: green;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>UNIVERSITY ADMISSION PORTAL</h1>
+
+        <p>2027/2028 Admission Application</p>
+
+    </header>
+
+    <div class="container">
+
+        <h2>Student Application Form</h2>
+
+        <form action="/apply" method="POST">
+
+            <label>Full Name</label>
+
+            <input type="text" name="fullname" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+
+            <input type="tel" name="phone" placeholder="Enter phone number" required>
+
+            <label>Select Course</label>
+
+            <select name="course" required>
+
+                <option value="">Select Course</option>
+
+                <option>Medicine and Surgery</option>
+
+                <option>Law</option>
+
+                <option>Computer Science</option>
+
+                <option>Accounting</option>
+
+                <option>Mass Communication</option>
+
+                <option>Biochemistry</option>
+
+                <option>Microbiology</option>
+
+                <option>Electrical Engineering</option>
+
+                <option>Business Administration</option>
+
+            </select>
+
+            <h3>Application Fee: ₦15,000</h3>
+
+            <button type="submit">
+
+                SUBMIT APPLICATION & PAY
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

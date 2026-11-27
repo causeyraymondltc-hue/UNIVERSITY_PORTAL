@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #263247;
+    }
+
+    header {
+      background: #10264b;
+      color: white;
+      padding: 22px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header a {
+      color: #f4c542;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .stat {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(20, 40, 80, .05);
+    }
+
+    .stat h3 {
+      color: #718096;
+      font-size: 14px;
+    }
+
+    .stat p {
+      font-size: 28px;
+      font-weight: bold;
+      color: #10264b;
+    }
+
+    .search {
+      margin: 25px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+    }
+
+    .search button {
+      padding: 12px 20px;
+      background: #10264b;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .table-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 950px;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #526078;
+    }
+
+    .paid {
+      color: green;
+      font-weight: bold;
+    }
+
+    .unpaid {
+      color: #c08000;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .update-btn {
+      padding: 8px 12px;
+      background: #10264b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .update-btn:hover {
+      background: #c09216;
+    }
+
+    @media(max-width: 700px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h2>🎓 University Admin Portal</h2>
+    <a href="/admin/logout">Logout</a>
+  </header>
+
+  <div class="container">
+
+    <h1>Admission Management Dashboard</h1>
+    <p>Manage applicants and admission decisions.</p>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+      <div class="stat">
+        <h3>Total Applicants</h3>
+        <p>{{ total }}</p>
+      </div>
+
+      <div class="stat">
+        <h3>Paid Applications</h3>
+        <p>{{ paid }}</p>
+      </div>
+
+      <div class="stat">
+        <h3>Students Admitted</h3>
+        <p>{{ admitted }}</p>
+      </div>
+
+    </section>
+
+    <!-- SEARCH -->
+    <form class="search" method="GET">
+
+      <input type="text" name="search" value="{{ search }}" placeholder="Search name, email or application number">
+
+      <button type="submit">Search</button>
+
+    </form>
+
+    <!-- APPLICANTS TABLE -->
+    <section class="table-box">
+
+      <h2>Student Applications</h2>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Email</th>
+            <th>Application No.</th>
+            <th>Course</th>
+            <th>Payment</th>
+            <th>Admission Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {% for student in applications %}
+
+          <tr>
+            <td>{{ student.fullname }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.application_number }}</td>
+            <td>{{ student.course }}</td>
+
+            <td>
+              {% if student.payment_status == "Paid" %}
+              <span class="paid">Paid</span>
+              {% else %}
+              <span class="unpaid">Pending</span>
+              {% endif %}
+            </td>
+
+            <td>{{ student.admission_status or "Pending" }}</td>
+
+            <td>
+              <form method="POST" action="/admin/update-status/{{ student.id }}">
+
+                <select name="status">
+
+                  <option value="Pending" {% if student.admission_status=="Pending" %} selected {% endif %}>
+                    Pending
+                  </option>
+
+                  <option value="Admitted" {% if student.admission_status=="Admitted" %} selected {% endif %}>
+                    Admitted
+                  </option>
+
+                  <option value="Rejected" {% if student.admission_status=="Rejected" %} selected {% endif %}>
+                    Rejected
+                  </option>
+
+                </select>
+
+                <button class="update-btn" type="submit">
+                  Update
+                </button>
+
+              </form>
+            </td>
+          </tr>
+
+          {% else %}
+
+          <tr>
+            <td colspan="7">No applications found.</td>
+          </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+  </div>
+
+</body>
+
+</html>

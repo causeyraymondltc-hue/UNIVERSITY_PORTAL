@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Payment Receipt</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 30px;
+            color: #222;
+        }
+
+        .receipt {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid navy;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: navy;
+            margin-bottom: 5px;
+        }
+
+        .success {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        .details {
+            margin-top: 25px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            color: #666;
+        }
+
+        .value {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .amount {
+            color: green;
+            font-size: 22px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: navy;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: green;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <div class="header">
+        <h1>UNIVERSITY</h1>
+        <h2>Admission Application Payment Receipt</h2>
+        <p>Official payment confirmation</p>
+    </div>
+
+    <div class="success">
+        ✓ PAYMENT SUCCESSFUL
+    </div>
+
+    <div class="details">
+
+        <div class="row">
+            <span class="label">Student Name</span>
+            <span class="value">{{ student.fullname }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Application Number</span>
+            <span class="value">{{ student.application_number }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Course Applied For</span>
+            <span class="value">{{ student.course }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Payment Reference</span>
+            <span class="value">{{ student.payment_reference }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Amount Paid</span>
+            <span class="value amount">₦{{ "{:,.2f}".format(amount) }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Payment Status</span>
+            <span class="value" style="color: green;">PAID</span>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button onclick="window.print()">Print Receipt</button>
+        <button onclick="window.location.href='/'">Back to Home</button>
+    </div>
+
+</div>
+
+</body>
+</html>

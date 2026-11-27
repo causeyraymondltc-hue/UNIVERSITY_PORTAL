@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Student Registration</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f7;
+      padding: 40px;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: navy;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Create Student Account</h2>
+
+    <form method="POST">
+      <input name="fullname" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email address" required>
+      <input name="password" type="password" placeholder="Create password (minimum 8 characters)" minlength="8"
+        required>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered? <a href="/login">Login here</a></p>
+  </div>
+</body>
+
+</html>

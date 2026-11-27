@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrator Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #10264b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            width: 340px;
+            padding: 35px;
+            border-radius: 14px;
+        }
+
+        h2 {
+            color: #10264b;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #10264b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c09216;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>University Admin</h2>
+    <p style="text-align:center">Administrator Login</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter admin password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

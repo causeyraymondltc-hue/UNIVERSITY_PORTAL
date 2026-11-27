@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Student Login</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f7;
+      padding: 40px;
+    }
+
+    .box {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: navy;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Student Login</h2>
+
+    <form method="POST">
+      <input type="email" name="email" placeholder="Email address" required>
+
+      <input type="password" name="password" placeholder="Password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>New student? <a href="/register">Create account</a></p>
+  </div>
+</body>
+
+</html>
